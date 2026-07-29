@@ -1,0 +1,139 @@
+<svg viewBox="0 0 1400 900" xmlns="http://www.w3.org/2000/svg" font-family="Inter, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#5c6472" />
+    </marker>
+    <marker id="arrowRed" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#a3372b" />
+    </marker>
+  </defs>
+
+  <rect width="1400" height="900" fill="#f2f3ef"/>
+
+  <!-- Title -->
+  <text x="40" y="42" font-size="24" font-weight="700" fill="#182131">SecureClaim — Multi-Document Adjudication &amp; Fraud Screening Architecture</text>
+  <text x="40" y="64" font-size="13" fill="#5c6472">LangGraph pipeline · checkpointed after every stage · errors contained, never propagated silently</text>
+
+  <!-- Client layer -->
+  <rect x="40" y="90" width="1320" height="70" rx="4" fill="#ffffff" stroke="#dcdfd6"/>
+  <text x="60" y="115" font-size="12" font-weight="700" fill="#5c6472">CLIENT</text>
+  <text x="60" y="138" font-size="14" fill="#182131">React frontend — upload claim bundle (5-20 docs), review dashboard, decision-trail viewer, review queues</text>
+  <rect x="1140" y="105" width="190" height="40" rx="4" fill="#eceee7" stroke="#dcdfd6"/>
+  <text x="1160" y="130" font-size="11" fill="#5c6472" font-family="IBM Plex Mono, monospace">FastAPI REST /api/claims</text>
+
+  <line x1="700" y1="160" x2="700" y2="190" stroke="#5c6472" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Pipeline row -->
+  <text x="40" y="205" font-size="12" font-weight="700" fill="#5c6472">LANGGRAPH ORCHESTRATOR — ONE ISOLATED NODE PER STAGE</text>
+
+  <!-- Stage boxes -->
+  <!-- Ingestion -->
+  <g>
+    <rect x="40" y="220" width="220" height="130" rx="4" fill="#ffffff" stroke="#1f6f6b" stroke-width="1.5"/>
+    <text x="55" y="242" font-size="13" font-weight="700" fill="#0f3d3a">1. Ingestion</text>
+    <text x="55" y="262" font-size="10.5" fill="#5c6472">Per-document OCR/parse.</text>
+    <text x="55" y="277" font-size="10.5" fill="#5c6472">Docs never merged before</text>
+    <text x="55" y="292" font-size="10.5" fill="#5c6472">a doc_id is assigned.</text>
+    <text x="55" y="312" font-size="10" fill="#a3372b">Fixes: Monolithic Confusion</text>
+    <text x="55" y="326" font-size="10" fill="#a3372b">Fixes: Uncontained cascades</text>
+    <text x="55" y="340" font-size="10" fill="#a3372b">(per-doc error isolation)</text>
+  </g>
+
+  <!-- Structuring -->
+  <g>
+    <rect x="300" y="220" width="220" height="130" rx="4" fill="#ffffff" stroke="#1f6f6b" stroke-width="1.5"/>
+    <text x="315" y="242" font-size="13" font-weight="700" fill="#0f3d3a">2. Structuring</text>
+    <text x="315" y="262" font-size="10.5" fill="#5c6472">Extracts fields per doc:</text>
+    <text x="315" y="277" font-size="10.5" fill="#5c6472">amounts, dates, limits.</text>
+    <text x="315" y="292" font-size="10.5" fill="#5c6472">LLM or heuristic; confidence-gated.</text>
+    <text x="315" y="312" font-size="10" fill="#a3372b">Fixes: Silent Fabrication</text>
+    <text x="315" y="326" font-size="10" fill="#a3372b">(low-confidence fields marked</text>
+    <text x="315" y="340" font-size="10" fill="#a3372b">non-verifiable, never guessed)</text>
+  </g>
+
+  <!-- Verification -->
+  <g>
+    <rect x="560" y="220" width="220" height="130" rx="4" fill="#ffffff" stroke="#1f6f6b" stroke-width="1.5"/>
+    <text x="575" y="242" font-size="13" font-weight="700" fill="#0f3d3a">3. Verification</text>
+    <text x="575" y="262" font-size="10.5" fill="#5c6472">Cross-diffs claim vs invoice</text>
+    <text x="575" y="277" font-size="10.5" fill="#5c6472">vs policy limits vs dates.</text>
+    <text x="575" y="292" font-size="10.5" fill="#5c6472">Never trusts a claimed figure.</text>
+    <text x="575" y="312" font-size="10" fill="#a3372b">Fixes: Verification Blind Spot</text>
+    <text x="575" y="326" font-size="10" fill="#a3372b">Outputs cited DiscrepancyRecords</text>
+  </g>
+
+  <!-- Fraud Scoring -->
+  <g>
+    <rect x="820" y="220" width="220" height="130" rx="4" fill="#ffffff" stroke="#1f6f6b" stroke-width="1.5"/>
+    <text x="835" y="242" font-size="13" font-weight="700" fill="#0f3d3a">4. Fraud Scoring</text>
+    <text x="835" y="262" font-size="10.5" fill="#5c6472">Weighted score (0-100) from</text>
+    <text x="835" y="277" font-size="10.5" fill="#5c6472">discrepancy severities only —</text>
+    <text x="835" y="292" font-size="10.5" fill="#5c6472">no raw document access.</text>
+    <text x="835" y="312" font-size="10" fill="#a3372b">Can't fabricate a risk factor</text>
+    <text x="835" y="326" font-size="10" fill="#a3372b">not backed by evidence</text>
+  </g>
+
+  <!-- Routing -->
+  <g>
+    <rect x="1080" y="220" width="240" height="130" rx="4" fill="#ffffff" stroke="#1f6f6b" stroke-width="1.5"/>
+    <text x="1095" y="242" font-size="13" font-weight="700" fill="#0f3d3a">5. Routing</text>
+    <text x="1095" y="262" font-size="10.5" fill="#5c6472">Threshold-based decision.</text>
+    <text x="1095" y="277" font-size="10.5" fill="#5c6472">Low confidence / errors force</text>
+    <text x="1095" y="292" font-size="10.5" fill="#5c6472">manual_review, never guessed.</text>
+    <text x="1095" y="312" font-size="10" fill="#a3372b">Fixes: uncertain cases must</text>
+    <text x="1095" y="326" font-size="10" fill="#a3372b">go to a human, not auto-resolve</text>
+  </g>
+
+  <!-- Arrows between stages -->
+  <line x1="260" y1="285" x2="298" y2="285" stroke="#5c6472" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="520" y1="285" x2="558" y2="285" stroke="#5c6472" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="780" y1="285" x2="818" y2="285" stroke="#5c6472" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="1040" y1="285" x2="1078" y2="285" stroke="#5c6472" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Checkpoint store -->
+  <rect x="40" y="400" width="1280" height="60" rx="4" fill="#eceee7" stroke="#dcdfd6"/>
+  <text x="60" y="424" font-size="12" font-weight="700" fill="#182131" font-family="IBM Plex Mono, monospace">MongoDB checkpoint store</text>
+  <text x="60" y="444" font-size="11" fill="#5c6472">claims · documents · decision_trail · discrepancies — written after EVERY stage. Falls back to in-memory store automatically if unreachable.</text>
+  <line x1="150" y1="350" x2="150" y2="400" stroke="#9aa39c" stroke-width="1.2" stroke-dasharray="3,3"/>
+  <line x1="410" y1="350" x2="410" y2="400" stroke="#9aa39c" stroke-width="1.2" stroke-dasharray="3,3"/>
+  <line x1="670" y1="350" x2="670" y2="400" stroke="#9aa39c" stroke-width="1.2" stroke-dasharray="3,3"/>
+  <line x1="930" y1="350" x2="930" y2="400" stroke="#9aa39c" stroke-width="1.2" stroke-dasharray="3,3"/>
+  <line x1="1200" y1="350" x2="1200" y2="400" stroke="#9aa39c" stroke-width="1.2" stroke-dasharray="3,3"/>
+
+  <!-- Error containment branch -->
+  <path d="M700,350 C700,470 1360,470 1360,300 C1360,250 1320,220 1260,220" fill="none" stroke="#a3372b" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <rect x="1080" y="500" width="240" height="90" rx="4" fill="#f7e7e4" stroke="#a3372b" stroke-width="1.5"/>
+  <text x="1095" y="524" font-size="12" font-weight="700" fill="#a3372b">Any stage throws?</text>
+  <text x="1095" y="544" font-size="10.5" fill="#5c6472">Pipeline halts immediately.</text>
+  <text x="1095" y="559" font-size="10.5" fill="#5c6472">No downstream stage runs on</text>
+  <text x="1095" y="574" font-size="10.5" fill="#5c6472">partial/corrupt state.</text>
+  <line x1="1260" y1="350" x2="1200" y2="498" stroke="#a3372b" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrowRed)"/>
+
+  <!-- Queues -->
+  <text x="40" y="640" font-size="12" font-weight="700" fill="#5c6472">ROUTING OUTCOME — ONE OF THREE QUEUES</text>
+
+  <rect x="40" y="655" width="380" height="90" rx="4" fill="#e6f2ea" stroke="#2e7d4f" stroke-width="1.5"/>
+  <text x="58" y="682" font-size="14" font-weight="700" fill="#2e7d4f">Auto-approve</text>
+  <text x="58" y="702" font-size="11" fill="#5c6472">Score below threshold AND every field verifiable</text>
+  <text x="58" y="718" font-size="11" fill="#5c6472">AND claim-level confidence above floor.</text>
+
+  <rect x="460" y="655" width="380" height="90" rx="4" fill="#faf1de" stroke="#9a6b0c" stroke-width="1.5"/>
+  <text x="478" y="682" font-size="14" font-weight="700" fill="#9a6b0c">Manual review</text>
+  <text x="478" y="702" font-size="11" fill="#5c6472">Ambiguous score band, low-confidence evidence,</text>
+  <text x="478" y="718" font-size="11" fill="#5c6472">an ingestion error, or a halted stage. Default-safe.</text>
+
+  <rect x="880" y="655" width="380" height="90" rx="4" fill="#f7e7e4" stroke="#a3372b" stroke-width="1.5"/>
+  <text x="898" y="682" font-size="14" font-weight="700" fill="#a3372b">Fraud investigation</text>
+  <text x="898" y="702" font-size="11" fill="#5c6472">Score at/above the fraud-queue threshold —</text>
+  <text x="898" y="718" font-size="11" fill="#5c6472">e.g. claimed vs. invoice mismatch, limit exceeded.</text>
+
+  <line x1="1200" y1="350" x2="230" y2="653" stroke="#2e7d4f" stroke-width="1.2" stroke-dasharray="2,3"/>
+  <line x1="1200" y1="350" x2="650" y2="653" stroke="#9a6b0c" stroke-width="1.2" stroke-dasharray="2,3"/>
+  <line x1="1200" y1="350" x2="1070" y2="653" stroke="#a3372b" stroke-width="1.2" stroke-dasharray="2,3"/>
+
+  <!-- Audit trail note -->
+  <rect x="40" y="770" width="1280" height="90" rx="4" fill="#ffffff" stroke="#dcdfd6"/>
+  <text x="60" y="795" font-size="12" font-weight="700" fill="#182131">Every decision trail entry cites doc_id + location</text>
+  <text x="60" y="815" font-size="11" fill="#5c6472">"Claimed amount $4,800 does not match invoice line item $6,150 (22% diff)" cites doc_b467… @ line 14 and doc_ee11… @ line 14.</text>
+  <text x="60" y="833" font-size="11" fill="#5c6472">Full audit trail (ingestion → routing) is persisted per claim, satisfying the regulatory traceability constraint end to end.</text>
+</svg>

@@ -1,0 +1,15 @@
+QUICKFIX AUTO BODY
+19 Harbor Road, Millbrook
+
+INVOICE #INV-33087
+Date: 2026-06-20
+Customer: D. Nazarov
+Vehicle: 2019 Subaru Impreza
+
+Line Items:
+1. Taillight assembly replacement - $650.00
+2. Trunk lid repair and repaint - $800.00
+
+Total Amount: $1,450.00
+
+Thank you for your business.

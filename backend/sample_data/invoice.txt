@@ -1,0 +1,16 @@
+AAA PRECISION AUTO BODY SHOP
+123 Industrial Way, Springfield
+
+INVOICE #INV-55219
+Date: 2026-03-15
+Customer: J. Ramirez
+Vehicle: 2021 Honda Accord
+
+Line Items:
+1. Rear bumper replacement - parts and labor - $2,150.00
+2. Rear quarter panel repair and repaint - $2,900.00
+3. Paint blending / clear coat - $1,100.00
+
+Total Amount: $6,150.00
+
+Thank you for your business.

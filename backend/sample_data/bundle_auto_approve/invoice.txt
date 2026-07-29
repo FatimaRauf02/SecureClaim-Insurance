@@ -1,0 +1,14 @@
+SPRINGFIELD AUTO REPAIR
+88 Main Street, Springfield
+
+INVOICE #INV-90142
+Date: 2026-05-02
+Customer: M. Chen
+Vehicle: 2022 Toyota Corolla
+
+Line Items:
+1. Front bumper replacement - parts and labor - $2,300.00
+
+Total Amount: $2,300.00
+
+Thank you for your business.
